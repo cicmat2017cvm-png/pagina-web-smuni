@@ -326,7 +326,7 @@ export function PublicSite({
                       Colegio-Academia (1.º a 5.º de Secundaria)
                     </h3>
                     <p className="mt-1.5 text-justify text-[18px] font-bold leading-relaxed text-stone-600">
-                      Doble formación académica con hábitos de estudio, preparación progresiva y convalidación oficial respaldada por convenios MINEDU (entidad, alcance y vigencia por confirmar antes de publicar).
+                      Doble formación académica con hábitos de estudio, preparación progresiva y convalidación oficial respaldada por convenios MINEDU. 
                     </p>
                     <button
                       type="button"
