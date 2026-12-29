@@ -24,8 +24,8 @@ export const INSTITUTION = {
 };
 
 export const HERO_IMAGE = {
-  src: '/src/assets/images/hero_smuni_campus_1798488402176.jpg',
-  alt: 'Estudiantes preuniversitarios estudiando en la sala académica iluminada de SMUNI',
+  src: '/src/assets/images/hero_smuni_afiche_general.jpg',
+  alt: 'Afiche de la Academia Preuniversitaria SMUNI: preparación integral San Marcos, UNI y Colegio, con estudiantes sonrientes frente a la Universidad Nacional Mayor de San Marcos. Nuestros ingresantes en cada admisión nos respaldan. Modalidad presencial y virtual.',
 };
 
 export const PROGRAM_FAMILIES: ProgramFamily[] = [
