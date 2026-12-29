@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import {
+  COLEGIO_SECTION_IMAGE,
   HERO_IMAGE,
   INSTITUTION,
   PROGRAM_FAMILIES,
@@ -138,25 +139,22 @@ export function PublicSite({
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-stone-100 lg:col-span-6">
+            <figure className="flex flex-col justify-center lg:col-span-6">
               <img
                 src={HERO_IMAGE.src}
                 alt={HERO_IMAGE.alt}
                 referrerPolicy="no-referrer"
-                className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto"
+                className="aspect-[4/3] w-full rounded-2xl bg-[linear-gradient(90deg,#0d99ff_0%,#8b5cf6_100%)] object-cover"
               />
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 sm:p-6"
-                aria-hidden="true"
-              >
-                <p className="text-xs font-medium text-amber-200">
+              <figcaption className="mt-3">
+                <p className="text-xs font-medium text-[#b45309]">
                   Sede San Juan de Lurigancho · Lima
                 </p>
-                <p className="mt-1 font-display text-lg font-semibold text-white">
+                <p className="mt-1 font-display text-lg font-semibold text-[#640101]">
                   {INSTITUTION.closingMotto}
                 </p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </div>
 
           {/* 4-column institutional strip below hero split */}
@@ -377,8 +375,8 @@ export function PublicSite({
               <div className="lg:col-span-6">
                 <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
                   <img
-                    src={colegioProgram.image}
-                    alt={colegioProgram.imageAlt}
+                    src={COLEGIO_SECTION_IMAGE.src}
+                    alt={COLEGIO_SECTION_IMAGE.alt}
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover"
                   />
