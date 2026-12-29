@@ -1,0 +1,6 @@
+{
+  "name": "Academia Preuniversitaria SMUNI",
+  "description": "Sitio web institucional y Aula Virtual de Academia Preuniversitaria SMUNI en San Juan de Lurigancho. Ciclos 2027-2028 UNMSM, UNI-IEN, Colegio-Academia, Verano y portal de simulacros DECO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
