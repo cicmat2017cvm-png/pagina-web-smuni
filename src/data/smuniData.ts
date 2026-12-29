@@ -28,6 +28,11 @@ export const HERO_IMAGE = {
   alt: 'Afiche de la Academia Preuniversitaria SMUNI: preparación integral San Marcos, UNI y Colegio, con estudiantes sonrientes frente a la Universidad Nacional Mayor de San Marcos. Nuestros ingresantes en cada admisión nos respaldan. Modalidad presencial y virtual.',
 };
 
+export const COLEGIO_SECTION_IMAGE = {
+  src: '/src/assets/images/prog_colegio_academia_1798488402769.jpg',
+  alt: 'Docente acompañando a estudiantes de secundaria en aula luminosa',
+};
+
 export const PROGRAM_FAMILIES: ProgramFamily[] = [
   {
     id: 'san-marcos',
@@ -135,8 +140,8 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     audience: 'Padres y escolares de secundaria',
     shortDescription:
       'Doble formación escolar oficial y base preuniversitaria con convalidación respaldada por convenios MINEDU.',
-    image: '/src/assets/images/prog_colegio_academia_1798488402769.jpg',
-    imageAlt: 'Docente acompañando a estudiantes de secundaria en aula luminosa',
+    image: '/src/assets/images/prog_colegio_padres_secundaria.jpg',
+    imageAlt: 'Padres y su hija escolar de secundaria reciben informes de una asesora en la recepción de la Academia Preuniversitaria SMUNI',
     objective:
       'Orientar a las familias mediante doble formación académica, seguimiento tutorial permanente y evaluación continua.',
     benefits: [
@@ -173,8 +178,8 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     audience: 'Padres y estudiantes escolares',
     shortDescription:
       'Reforzamiento focalizado en matemática y comunicación para consolidar bases antes del siguiente año escolar.',
-    image: '/src/assets/images/prog_verano_nivelacion_1798488403446.jpg',
-    imageAlt: 'Estudiantes de primaria y secundaria practicando matemática con un tutor',
+    image: '/src/assets/images/prog_verano_familia_primaria.jpg',
+    imageAlt: 'Padres con un niño de primaria y una escolar revisan materiales con una asesora en la recepción de la Academia Preuniversitaria SMUNI',
     objective:
       'Fortalecer comprensión lectora, razonamiento y operaciones matemáticas con evaluación continua y acompañamiento cercano.',
     benefits: [

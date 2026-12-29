@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import {
+  COLEGIO_SECTION_IMAGE,
   HERO_IMAGE,
   INSTITUTION,
   PROGRAM_FAMILIES,
@@ -374,8 +375,8 @@ export function PublicSite({
               <div className="lg:col-span-6">
                 <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
                   <img
-                    src={colegioProgram.image}
-                    alt={colegioProgram.imageAlt}
+                    src={COLEGIO_SECTION_IMAGE.src}
+                    alt={COLEGIO_SECTION_IMAGE.alt}
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover"
                   />
