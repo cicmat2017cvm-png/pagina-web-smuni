@@ -146,7 +146,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
       'Orientar a las familias mediante doble formación académica, seguimiento tutorial permanente y evaluación continua.',
     benefits: [
       'Formación escolar oficial de 1.º a 5.º de secundaria integrada con base preuniversitaria.',
-      'Convalidación oficial respaldada por convenios MINEDU (según material institucional).',
+      'Convalidación oficial respaldada por convenios MINEDU.',
       'Seguimiento tutorial permanente con observaciones académicas para padres.',
       'Evaluación continua y refuerzo a través del Aula Virtual.',
       'Turno mañana en sede SJL y acceso a asesorías vespertinas.',
@@ -154,7 +154,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     primaryCta: 'Preinscribir en Colegio-Academia',
     whatsappLabel: 'Agendar visita o pedir informes escolares',
     pendingNote:
-      'Antes de la publicación definitiva, SMUNI precisará entidad, alcance y vigencia de los convenios MINEDU y las condiciones de acceso para apoderados.',
+      '',
     cycles: [
       {
         id: 'col-acad-sec',
