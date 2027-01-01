@@ -132,7 +132,27 @@ export function PreEnrollmentSection({
                 <MessageCircle className="h-4 w-4 shrink-0" />
                 <span>Abrir asesoría en WhatsApp</span>
               </button>
-            </div>
+            </div> <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+  <p className="text-xs font-semibold text-[#7a1622]">
+    Camino B · Inscripción directa
+  </p>
+  <h3 className="mt-2 font-display text-xl font-semibold text-stone-900">
+    Matrícula en línea oficial (AulaPre)
+  </h3>
+  <p className="mt-2 text-sm leading-relaxed text-stone-600">
+    Elige tu ciclo, registra los datos del alumno y apoderado, y sube tu voucher de pago directamente en nuestra plataforma académica.
+  </p>
+  <a
+    href="https://academia-preuniversitaria-smuni.aulapre.pe/matricula"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#7a1622] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#5e1019]"
+  >
+    <CheckCircle2 className="h-4 w-4 shrink-0" />
+    <span>Ir a Matrícula en Línea</span>
+  </a>
+</div>
+
 
             <div>
               <h3 className="text-sm font-semibold text-stone-900">
