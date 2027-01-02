@@ -8,7 +8,7 @@ function IngresanteCard({ student }: { student: IngresanteRecord }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white transition-colors hover:border-[#640101]/40">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-stone-100">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#4a0101]">
         {imgFailed ? (
           <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#f8f2f2] to-stone-100 p-6 text-center">
             <GraduationCap className="h-10 w-10 text-[#640101]/70" />
@@ -25,7 +25,7 @@ function IngresanteCard({ student }: { student: IngresanteRecord }) {
             alt={`Fotografía de ${student.fullName}, ingresante a ${student.university}`}
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full object-contain"
           />
         )}
       </div>
@@ -138,14 +138,6 @@ export function IngresantesSection() {
           </div>
         )}
 
-        <p className="mt-8 text-xs leading-relaxed text-stone-500">
-          Para reemplazar las fotografías de nuestros cachimbos, coloca los archivos en{' '}
-          <span className="font-mono text-stone-700">
-            public/assets/ingresantes/
-          </span>{' '}
-          (<span className="font-mono">ingresante1.jpg</span> a{' '}
-          <span className="font-mono">ingresante6.jpg</span>).
-        </p>
       </div>
     </section>
   );
