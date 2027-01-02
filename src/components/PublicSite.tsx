@@ -142,24 +142,13 @@ export function PublicSite({
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-stone-100 lg:col-span-6">
+            <div className="relative aspect-video w-full self-center overflow-hidden rounded-2xl bg-white lg:col-span-6">
               <img
                 src={HERO_IMAGE.src}
                 alt={HERO_IMAGE.alt}
                 referrerPolicy="no-referrer"
-                className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto"
+                className="h-full w-full object-contain"
               />
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 sm:p-6"
-                aria-hidden="true"
-              >
-                <p className="text-xs font-medium text-amber-200">
-                  Sede San Juan de Lurigancho · Lima
-                </p>
-                <p className="mt-1 font-display text-lg font-semibold text-white">
-                  {INSTITUTION.closingMotto}
-                </p>
-              </div>
             </div>
           </div>
 
