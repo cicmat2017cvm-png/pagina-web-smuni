@@ -127,7 +127,7 @@ export function ProgramDetailDrawer({
                 {activeCycle.schedule}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-stone-500">
-                {INSTITUTION.address}. Inicio de clases: {INSTITUTION.startDate}. Tarifa y vacantes por confirmar con admisión.
+                {INSTITUTION.address}. Inicio de clases: {INSTITUTION.startDate}. Vacantes sujetas a disponibilidad en admisión.
               </p>
             </div>
             <div>
@@ -143,6 +143,32 @@ export function ProgramDetailDrawer({
                 ))}
               </ul>
             </div>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-stone-900">
+              Inversión oficial
+            </h4>
+            <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+              {program.pricingItems.map((price) => (
+                <div
+                  key={price.label}
+                  className="rounded-xl border border-stone-200 bg-[#f8f7f6] px-4 py-3.5"
+                >
+                  <dt className="text-xs font-medium text-stone-600">
+                    {price.label}
+                  </dt>
+                  <dd className="mt-1 font-mono text-lg font-bold text-[#640101] tabular-nums">
+                    {price.amount}
+                  </dd>
+                  {price.detail && (
+                    <p className="mt-0.5 text-xs text-stone-500">
+                      {price.detail}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div>
@@ -177,7 +203,7 @@ export function ProgramDetailDrawer({
                 activeCycle.name,
                 isSchool
                   ? 'Agendar visita presencial en SJL o recibir informes escolares'
-                  : 'Solicitar temario por áreas, tarifas y promociones de matrícula vigentes'
+                  : 'Solicitar temario por áreas y vacantes disponibles'
               );
             }}
             className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#15803d] bg-white px-4 text-sm font-semibold text-[#15803d] transition-colors hover:bg-green-50"

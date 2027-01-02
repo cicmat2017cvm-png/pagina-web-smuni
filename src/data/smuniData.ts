@@ -25,7 +25,7 @@ export const INSTITUTION = {
   publicDomainPlaceholder: 'dominio.tld',
   aulaDomainPlaceholder: 'aula.dominio.tld',
   pendingFieldsNotice:
-    'Horario de atención de informes, enlaces sociales, precios, becas y sustentos MINEDU figuran como campos pendientes de confirmación oficial por SMUNI.',
+    'Horario de atención de informes, enlaces sociales, becas y sustentos MINEDU figuran como campos pendientes de confirmación oficial por SMUNI.',
 };
 
 export function buildWhatsAppUrl(message: string): string {
@@ -57,8 +57,12 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
       'Simulacros semanales tipo admisión con cartilla óptica OMR y solucionarios.',
       'Metodología ABPD orientada al análisis y resolución de problemas.',
     ],
+    pricingItems: [
+      { label: 'Matrícula', amount: 'GRATUITA (S/ 0)' },
+      { label: 'Mensualidad', amount: 'S/ 300' },
+    ],
     primaryCta: 'Preinscribirme en San Marcos',
-    whatsappLabel: 'Solicitar temario y tarifas',
+    whatsappLabel: 'Solicitar temario y vacantes',
     cycles: [
       {
         id: 'sm-repaso-2027-2',
@@ -70,7 +74,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
         focusAreas: ['Habilidad Verbal y Matemática', 'Ciencias y Letras por área', 'Simulacros semanales'],
         schedule: 'Turno mañana 7:55 a.m. – 1:30 p.m. · Asesorías vespertinas',
         modality: 'Semipresencial: 70% presencial SJL / 30% virtual',
-        ctaLabel: 'Solicitar temario y tarifas',
+        ctaLabel: 'Solicitar temario y vacantes',
       },
       {
         id: 'sm-semestral-2028-1',
@@ -82,7 +86,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
         focusAreas: ['Teoría esquematizada por área', 'Bancos de preguntas DECO', 'Refuerzo vespertino virtual'],
         schedule: 'Turno mañana 7:55 a.m. – 1:30 p.m. · Asesorías vespertinas',
         modality: 'Semipresencial: 70% presencial SJL / 30% virtual',
-        ctaLabel: 'Solicitar temario y tarifas',
+        ctaLabel: 'Solicitar temario y vacantes',
       },
       {
         id: 'sm-anual-2028-1',
@@ -94,7 +98,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
         focusAreas: ['Fundamentos completos por curso', 'Metodología ABPD progresiva', 'Seguimiento continuo'],
         schedule: 'Turno mañana 7:55 a.m. – 1:30 p.m. · Asesorías vespertinas',
         modality: 'Semipresencial: 70% presencial SJL / 30% virtual',
-        ctaLabel: 'Solicitar temario y tarifas',
+        ctaLabel: 'Solicitar temario y vacantes',
       },
     ],
   },
@@ -117,8 +121,12 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
       'Simulacros semanales tipo admisión y bancos de preguntas en el Aula Virtual.',
       'Metodología ABPD aplicada al análisis cuantitativo e ingenieril.',
     ],
+    pricingItems: [
+      { label: 'Matrícula', amount: 'GRATUITA (S/ 0)' },
+      { label: 'Mensualidad', amount: 'S/ 300' },
+    ],
     primaryCta: 'Preinscribirme en UNI - IEN',
-    whatsappLabel: 'Solicitar temario y tarifas',
+    whatsappLabel: 'Solicitar temario y vacantes',
     pendingNote:
       'Nota institucional: la sigla IEN y la adaptación específica del enfoque DECO para el ciclo UNI se conservan según el documento original y están pendientes de detalle académico oficial.',
     cycles: [
@@ -132,7 +140,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
         focusAreas: ['Matemática avanzada', 'Física y Química', 'Aptitud Académica y Humanidades'],
         schedule: 'Turno mañana 7:55 a.m. – 1:30 p.m. · Asesorías vespertinas',
         modality: 'Semipresencial: 70% presencial SJL / 30% virtual',
-        ctaLabel: 'Solicitar temario y tarifas',
+        ctaLabel: 'Solicitar temario y vacantes',
       },
     ],
   },
@@ -154,6 +162,10 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
       'Seguimiento tutorial permanente con observaciones académicas para padres.',
       'Evaluación continua y refuerzo a través del Aula Virtual.',
       'Turno mañana en sede SJL y acceso a asesorías vespertinas.',
+    ],
+    pricingItems: [
+      { label: 'Matrícula', amount: 'S/ 300' },
+      { label: 'Mensualidad', amount: 'S/ 300' },
     ],
     primaryCta: 'Preinscribir en Colegio-Academia',
     whatsappLabel: 'Agendar visita o pedir informes escolares',
@@ -178,7 +190,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     id: 'verano',
     orderLabel: '04',
     title: 'Verano y Nivelación',
-    subtitle: 'Vacaciones Útiles · Primaria y Secundaria',
+    subtitle: 'Vacaciones Útiles (Enero y Febrero) · Primaria y Secundaria',
     audience: 'Padres y estudiantes escolares',
     shortDescription:
       'Reforzamiento focalizado en matemática y comunicación para consolidar bases antes del siguiente año escolar.',
@@ -192,13 +204,25 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
       'Acceso a guías prácticas y refuerzo mediante recursos del Aula Virtual.',
       'Ambiente formativo que promueve confianza y autonomía en el estudio.',
     ],
+    pricingItems: [
+      {
+        label: 'Nivel Primaria',
+        amount: 'S/ 300',
+        detail: 'Pago único por ambos meses (enero y febrero)',
+      },
+      {
+        label: 'Nivel Secundaria',
+        amount: 'S/ 350',
+        detail: 'Pago único por ambos meses (enero y febrero)',
+      },
+    ],
     primaryCta: 'Preinscribir en Verano y Nivelación',
     whatsappLabel: 'Agendar visita o pedir informes escolares',
     cycles: [
       {
         id: 'verano-nivelacion',
         name: 'Verano / Vacaciones Útiles y Nivelación',
-        term: 'Temporada de Verano',
+        term: 'Enero y Febrero',
         target: 'Estudiantes de primaria y secundaria que desean nivelar o potenciar matemática y comunicación.',
         summary:
           'Talleres dinámicos y práctica guiada por niveles para iniciar el año escolar con seguridad académica.',

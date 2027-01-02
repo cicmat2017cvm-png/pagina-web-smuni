@@ -14,7 +14,7 @@ export function WhatsAppModal({
   isOpen,
   onClose,
   initialCycle = 'Ciclos Académicos 2027–2028',
-  initialIntent = 'Solicitar temario, tarifas y becas vigentes',
+  initialIntent = 'Solicitar temario, becas y vacantes vigentes',
   onGoToPreEnrollment,
 }: WhatsAppModalProps) {
   const [selectedCycle, setSelectedCycle] = useState(initialCycle);

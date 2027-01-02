@@ -43,7 +43,7 @@ export function PublicSite({
   const [waOpen, setWaOpen] = useState(false);
   const [waCycle, setWaCycle] = useState<string>('Ciclos Académicos 2027–2028');
   const [waIntent, setWaIntent] = useState<string>(
-    'Solicitar temario, tarifas y becas vigentes'
+    'Solicitar temario, becas y vacantes vigentes'
   );
   const [downloadNotice, setDownloadNotice] = useState(false);
 
@@ -273,7 +273,24 @@ export function PublicSite({
                       <p className={`mt-3 flex-1 ${p3Styles}`}>
                         {program.shortDescription}
                       </p>
-                      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-stone-100 pt-4">
+                      <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-stone-100 pt-4">
+                        {program.pricingItems.map((price) => (
+                          <div key={price.label}>
+                            <dt className="text-xs font-medium text-stone-500">
+                              {price.label}
+                            </dt>
+                            <dd className="mt-0.5 font-mono text-base font-bold text-[#640101] tabular-nums">
+                              {price.amount}
+                            </dd>
+                            {price.detail && (
+                              <span className="block text-[11px] leading-snug text-stone-500">
+                                {price.detail}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </dl>
+                      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-stone-100 pt-4">
                         <button
                           type="button"
                           onClick={() => setSelectedProgram(program)}
@@ -333,6 +350,9 @@ export function PublicSite({
                     <p className="mt-1.5 text-justify text-[18px] font-bold leading-relaxed text-stone-600">
                       Doble formación académica con hábitos de estudio, preparación progresiva y convalidación oficial respaldada por convenios MINEDU (entidad, alcance y vigencia por confirmar antes de publicar).
                     </p>
+                    <p className="mt-2 font-mono text-sm font-bold text-[#640101] tabular-nums">
+                      Matrícula S/ 300 · Mensualidad S/ 300
+                    </p>
                     <button
                       type="button"
                       onClick={() => setSelectedProgram(colegioProgram)}
@@ -344,10 +364,13 @@ export function PublicSite({
                   </div>
                   <div className="py-5">
                     <h3 className="font-display text-[24px] font-bold text-stone-900">
-                      Vacaciones Útiles y Nivelación (Primaria y Secundaria)
+                      Vacaciones Útiles y Nivelación (Enero y Febrero)
                     </h3>
                     <p className="mt-1.5 text-justify text-[18px] font-bold leading-relaxed text-stone-600">
                       Reforzamiento focalizado en matemática y comunicación con evaluación continua y acompañamiento cercano para empezar el siguiente año escolar con solidez.
+                    </p>
+                    <p className="mt-2 font-mono text-sm font-bold text-[#640101] tabular-nums">
+                      Primaria S/ 300 · Secundaria S/ 350 (pago único por ambos meses)
                     </p>
                     <button
                       type="button"
@@ -748,7 +771,7 @@ export function PublicSite({
                     WhatsApp Business
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
-                    Canal principal de asesoría, brochure, tarifas y becas.
+                    Canal principal de asesoría, brochure, becas y vacantes.
                   </p>
                   <p className="mt-1.5 font-mono text-xs font-semibold text-stone-900 tabular-nums">
                     {INSTITUTION.phoneDisplay}

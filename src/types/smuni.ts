@@ -30,6 +30,12 @@ export interface CycleVariant {
   ctaLabel: string;
 }
 
+export interface PricingItem {
+  label: string;
+  amount: string;
+  detail?: string;
+}
+
 export interface ProgramFamily {
   id: ProgramFamilyId;
   orderLabel: string;
@@ -41,6 +47,8 @@ export interface ProgramFamily {
   imageAlt: string;
   objective: string;
   benefits: string[];
+  pricingItems: PricingItem[];
+  pricingNote?: string;
   primaryCta: string;
   whatsappLabel: string;
   pendingNote?: string;

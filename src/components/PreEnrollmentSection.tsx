@@ -103,7 +103,7 @@ export function PreEnrollmentSection({
             Inscríbete ahora o solicita asesoría inmediata
           </h2>
           <p className="mt-3 text-base leading-relaxed text-stone-600">
-            Elige el canal más cómodo para reservar tu evaluación o recibir temario, tarifas y becas vigentes en nuestra sede San Juan de Lurigancho.
+            Elige el canal más cómodo para reservar tu vacante, conocer becas vigentes o solicitar el temario en nuestra sede San Juan de Lurigancho.
           </p>
         </div>
 
@@ -117,7 +117,7 @@ export function PreEnrollmentSection({
                 Conversa con un asesor por WhatsApp
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                Canal principal para resolver dudas de padres y postulantes: envío de brochure, horarios exactos, tarifas y becas disponibles. Teléfono y WhatsApp:{' '}
+                Canal principal para resolver dudas de padres y postulantes: envío de brochure, horarios, becas y confirmación de vacantes. Teléfono y WhatsApp:{' '}
                 <a
                   href={INSTITUTION.phoneHref}
                   className="font-mono font-semibold text-stone-900 underline-offset-4 hover:underline tabular-nums"
@@ -128,7 +128,7 @@ export function PreEnrollmentSection({
               </p>
               <a
                 href={buildWhatsAppUrl(
-                  `Hola, Academia Preuniversitaria SMUNI. Deseo información sobre ${cycleName}: envío de brochure, tarifas, becas y disponibilidad de vacantes. Inicio de clases: ${INSTITUTION.startDate}.`
+                  `Hola, Academia Preuniversitaria SMUNI. Deseo información sobre ${cycleName}: envío de brochure, becas y disponibilidad de vacantes. Inicio de clases: ${INSTITUTION.startDate}.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
