@@ -1,5 +1,6 @@
 import { ArrowRight, MessageCircle, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { INSTITUTION } from '../data/smuniData';
 import type { ProgramFamily } from '../types/smuni';
 
 interface ProgramDetailDrawerProps {
@@ -125,8 +126,8 @@ export function ProgramDetailDrawer({
               <p className="mt-2 text-sm leading-relaxed text-stone-700">
                 {activeCycle.schedule}
               </p>
-              <p className="mt-1 text-xs text-stone-500">
-                Sede San Juan de Lurigancho, Lima. Fecha de inicio, tarifa y vacantes por confirmar con admisión.
+              <p className="mt-1 text-xs leading-relaxed text-stone-500">
+                {INSTITUTION.address}. Inicio de clases: {INSTITUTION.startDate}. Tarifa y vacantes por confirmar con admisión.
               </p>
             </div>
             <div>

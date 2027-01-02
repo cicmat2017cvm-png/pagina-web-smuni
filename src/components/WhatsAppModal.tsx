@@ -1,6 +1,6 @@
 import { Check, Copy, MessageCircle, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { INSTITUTION } from '../data/smuniData';
+import { buildWhatsAppUrl, INSTITUTION } from '../data/smuniData';
 
 interface WhatsAppModalProps {
   isOpen: boolean;
@@ -43,7 +43,7 @@ export function WhatsAppModal({
     }
   };
 
-  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  const whatsappHref = buildWhatsAppUrl(message);
 
   return (
     <div
@@ -68,6 +68,9 @@ export function WhatsAppModal({
             >
               WhatsApp Business SMUNI
             </h2>
+            <p className="mt-0.5 font-mono text-xs font-medium text-stone-600 tabular-nums">
+              {INSTITUTION.phoneDisplay}
+            </p>
           </div>
           <button
             type="button"
@@ -124,10 +127,6 @@ export function WhatsAppModal({
               className="mt-1.5 w-full resize-none rounded-lg border border-stone-300 px-3 py-2.5 text-sm leading-relaxed text-stone-900 focus:border-[#640101] focus:outline-none"
             />
           </div>
-
-          <p className="rounded-lg border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-xs leading-relaxed text-stone-600">
-            El número oficial de WhatsApp Business de {INSTITUTION.name} no fue suministrado en el documento de referencia; puedes copiar el mensaje o registrar tu prematrícula en línea.
-          </p>
 
           <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
             <button

@@ -14,23 +14,27 @@ export const INSTITUTION = {
   campaignMotto: '¡Supera tus miedos y únete a nuestro récord de ingresantes!',
   closingMotto: 'Formando futuros profesionales líderes del Perú',
   location: 'San Juan de Lurigancho, Lima',
+  address: 'Mz. K14 Lt. 04, Jesús Alberto Páez, San Juan de Lurigancho',
+  phoneDisplay: '902 372 722',
+  phoneHref: 'tel:+51902372722',
+  whatsappNumber: '51902372722',
+  startDate: '04 de marzo del 2027',
   modalitySplit: '70% presencial en SJL / 30% virtual',
   morningSchedule: '7:55 a.m. a 1:30 p.m.',
   cyclesLabel: 'Ciclos Académicos 2027–2028',
   publicDomainPlaceholder: 'dominio.tld',
   aulaDomainPlaceholder: 'aula.dominio.tld',
   pendingFieldsNotice:
-    'Dirección exacta, horario de atención, teléfonos, enlaces sociales, precios, becas, fechas de inicio y sustentos MINEDU figuran como campos pendientes de confirmación oficial por SMUNI.',
+    'Horario de atención de informes, enlaces sociales, precios, becas y sustentos MINEDU figuran como campos pendientes de confirmación oficial por SMUNI.',
 };
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${INSTITUTION.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
 export const HERO_IMAGE = {
-  src: '/src/assets/images/hero_smuni_afiche_general.jpg',
-  alt: 'Afiche de la Academia Preuniversitaria SMUNI: preparación integral San Marcos, UNI y Colegio, con estudiantes sonrientes frente a la Universidad Nacional Mayor de San Marcos. Nuestros ingresantes en cada admisión nos respaldan. Modalidad presencial y virtual.',
-};
-
-export const COLEGIO_SECTION_IMAGE = {
-  src: '/src/assets/images/prog_colegio_academia_1798488402769.jpg',
-  alt: 'Docente acompañando a estudiantes de secundaria en aula luminosa',
+  src: '/src/assets/images/hero_smuni_campus_1798488402176.jpg',
+  alt: 'Estudiantes preuniversitarios estudiando en la sala académica iluminada de SMUNI',
 };
 
 export const PROGRAM_FAMILIES: ProgramFamily[] = [
@@ -42,8 +46,8 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     audience: 'Postulantes UNMSM',
     shortDescription:
       'Preparación especializada por áreas académicas, enfoque 100% DECO y simulacros semanales tipo admisión San Marcos.',
-    image: '/src/assets/images/prog_san_marcos_afiche.jpg',
-    imageAlt: 'Afiche del Ciclo San Marcos de SMUNI: estudiantes sonrientes con libros frente a la entrada de la Universidad Nacional Mayor de San Marcos',
+    image: '/src/assets/images/prog_san_marcos_1798488401261.jpg',
+    imageAlt: 'Estudiantes resolviendo guías de matemática para el examen de admisión San Marcos',
     objective:
       'Convertir postulantes detallando exigencia académica, dominio por áreas y práctica semanal con destrezas cognitivas (DECO).',
     benefits: [
@@ -102,8 +106,8 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     audience: 'Postulantes UNI',
     shortDescription:
       'Alta exigencia académica en matemática, física y química para futuros profesionales de ciencias e ingeniería.',
-    image: '/src/assets/images/prog_uni_afiche.jpg',
-    imageAlt: 'Afiche de Ciencias e Ingeniería UNI de SMUNI: estudiantes sonrientes con libros frente a la fachada de la Universidad Nacional de Ingeniería',
+    image: '/src/assets/images/prog_uni_ingenieria_1798488402973.jpg',
+    imageAlt: 'Estudiantes de ciencias e ingeniería trabajando con compás y fórmulas físicas',
     objective:
       'Preparar postulantes para carreras de ciencias e ingeniería combinando rigor conceptual, entrenamiento continuo y simulacros tipo admisión.',
     benefits: [
@@ -140,13 +144,13 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     audience: 'Padres y escolares de secundaria',
     shortDescription:
       'Doble formación escolar oficial y base preuniversitaria con convalidación respaldada por convenios MINEDU.',
-    image: '/src/assets/images/prog_colegio_padres_secundaria.jpg',
-    imageAlt: 'Padres y su hija escolar de secundaria reciben informes de una asesora en la recepción de la Academia Preuniversitaria SMUNI',
+    image: '/src/assets/images/prog_colegio_academia_1798488402769.jpg',
+    imageAlt: 'Docente acompañando a estudiantes de secundaria en aula luminosa',
     objective:
       'Orientar a las familias mediante doble formación académica, seguimiento tutorial permanente y evaluación continua.',
     benefits: [
       'Formación escolar oficial de 1.º a 5.º de secundaria integrada con base preuniversitaria.',
-      'Convalidación oficial respaldada por convenios MINEDU.',
+      'Convalidación oficial respaldada por convenios MINEDU (según material institucional).',
       'Seguimiento tutorial permanente con observaciones académicas para padres.',
       'Evaluación continua y refuerzo a través del Aula Virtual.',
       'Turno mañana en sede SJL y acceso a asesorías vespertinas.',
@@ -154,7 +158,7 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     primaryCta: 'Preinscribir en Colegio-Academia',
     whatsappLabel: 'Agendar visita o pedir informes escolares',
     pendingNote:
-      '',
+      'Antes de la publicación definitiva, SMUNI precisará entidad, alcance y vigencia de los convenios MINEDU y las condiciones de acceso para apoderados.',
     cycles: [
       {
         id: 'col-acad-sec',
@@ -178,8 +182,8 @@ export const PROGRAM_FAMILIES: ProgramFamily[] = [
     audience: 'Padres y estudiantes escolares',
     shortDescription:
       'Reforzamiento focalizado en matemática y comunicación para consolidar bases antes del siguiente año escolar.',
-    image: '/src/assets/images/prog_verano_familia_primaria.jpg',
-    imageAlt: 'Padres con un niño de primaria y una escolar revisan materiales con una asesora en la recepción de la Academia Preuniversitaria SMUNI',
+    image: '/src/assets/images/prog_verano_nivelacion_1798488403446.jpg',
+    imageAlt: 'Estudiantes de primaria y secundaria practicando matemática con un tutor',
     objective:
       'Fortalecer comprensión lectora, razonamiento y operaciones matemáticas con evaluación continua y acompañamiento cercano.',
     benefits: [

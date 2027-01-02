@@ -22,6 +22,7 @@ export function PublicHeader({ onEnterAula, onNavigateSection }: PublicHeaderPro
     setMobileOpen(false);
     onNavigateSection(id);
   };
+
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
@@ -52,14 +53,13 @@ export function PublicHeader({ onEnterAula, onNavigateSection }: PublicHeaderPro
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="https://academia-preuniversitaria-smuni.aulapre.pe"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden cursor-pointer rounded-lg bg-[#640101] px-4 py-2 text-[30px] font-bold text-white transition-colors hover:bg-[#4a0101] md:inline-flex"
+          <button
+            type="button"
+            onClick={onEnterAula}
+            className="hidden cursor-pointer rounded-lg bg-[#640101] px-4 py-2 text-[30px] font-bold text-white transition-colors hover:bg-[#480101] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#640101] sm:inline-flex"
           >
             Aula Virtual
-          </a>
+          </button>
 
           <button
             type="button"
@@ -93,15 +93,16 @@ export function PublicHeader({ onEnterAula, onNavigateSection }: PublicHeaderPro
                 {link.label}
               </button>
             ))}
-            <a
-            href="https://academia-preuniversitaria-smuni.aulapre.pe"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            className="mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#640101] px-4 text-center text-sm font-semibold text-white transition-colors hover:bg-[#4a0101]"
-          >
-            Ingresar al Aula Virtual
-          </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onEnterAula();
+              }}
+              className="mt-2 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#640101] px-4 text-center text-sm font-semibold text-white hover:bg-[#480101]"
+            >
+              Ingresar al Aula Virtual
+            </button>
           </nav>
         </div>
       )}

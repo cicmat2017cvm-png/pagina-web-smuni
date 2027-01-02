@@ -1,6 +1,6 @@
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import { ENROLLMENT_WORKFLOW } from '../data/smuniData';
+import { buildWhatsAppUrl, ENROLLMENT_WORKFLOW, INSTITUTION } from '../data/smuniData';
 import type { PreEnrollmentRecord } from '../types/smuni';
 
 interface PreEnrollmentSectionProps {
@@ -117,42 +117,27 @@ export function PreEnrollmentSection({
                 Conversa con un asesor por WhatsApp
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                Canal principal para resolver dudas de padres y postulantes: envío de brochure, horarios exactos, tarifas y becas disponibles.
+                Canal principal para resolver dudas de padres y postulantes: envío de brochure, horarios exactos, tarifas y becas disponibles. Teléfono y WhatsApp:{' '}
+                <a
+                  href={INSTITUTION.phoneHref}
+                  className="font-mono font-semibold text-stone-900 underline-offset-4 hover:underline tabular-nums"
+                >
+                  {INSTITUTION.phoneDisplay}
+                </a>
+                .
               </p>
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenWhatsApp(
-                    cycleName,
-                    'Envío de brochure, tarifas, becas y disponibilidad de vacantes'
-                  )
-                }
+              <a
+                href={buildWhatsAppUrl(
+                  `Hola, Academia Preuniversitaria SMUNI. Deseo información sobre ${cycleName}: envío de brochure, tarifas, becas y disponibilidad de vacantes. Inicio de clases: ${INSTITUTION.startDate}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" />
                 <span>Abrir asesoría en WhatsApp</span>
-              </button>
-            </div> <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
-  <p className="text-xs font-semibold text-[#7a1622]">
-    Camino B · Inscripción directa
-  </p>
-  <h3 className="mt-2 font-display text-xl font-semibold text-stone-900">
-    Matrícula en línea oficial (AulaPre)
-  </h3>
-  <p className="mt-2 text-sm leading-relaxed text-stone-600">
-    Elige tu ciclo, registra los datos del alumno y apoderado, y sube tu voucher de pago directamente en nuestra plataforma académica.
-  </p>
-  <a
-    href="https://academia-preuniversitaria-smuni.aulapre.pe/matricula"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#7a1622] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#5e1019]"
-  >
-    <CheckCircle2 className="h-4 w-4 shrink-0" />
-    <span>Ir a Matrícula en Línea</span>
-  </a>
-</div>
-
+              </a>
+            </div>
 
             <div>
               <h3 className="text-sm font-semibold text-stone-900">

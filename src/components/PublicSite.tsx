@@ -1,16 +1,18 @@
 import {
   ArrowRight,
   BookOpen,
+  Calendar,
   Download,
   ExternalLink,
   GraduationCap,
   MapPin,
   MessageCircle,
+  Phone,
   ShieldCheck,
 } from 'lucide-react';
 import { useState } from 'react';
 import {
-  COLEGIO_SECTION_IMAGE,
+  buildWhatsAppUrl,
   HERO_IMAGE,
   INSTITUTION,
   PROGRAM_FAMILIES,
@@ -139,22 +141,25 @@ export function PublicSite({
               </div>
             </div>
 
-            <figure className="flex flex-col justify-center lg:col-span-6">
+            <div className="relative overflow-hidden rounded-2xl bg-stone-100 lg:col-span-6">
               <img
                 src={HERO_IMAGE.src}
                 alt={HERO_IMAGE.alt}
                 referrerPolicy="no-referrer"
-                className="aspect-[4/3] w-full rounded-2xl bg-[linear-gradient(90deg,#0d99ff_0%,#8b5cf6_100%)] object-cover"
+                className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto"
               />
-              <figcaption className="mt-3">
-                <p className="text-xs font-medium text-[#b45309]">
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-5 sm:p-6"
+                aria-hidden="true"
+              >
+                <p className="text-xs font-medium text-amber-200">
                   Sede San Juan de Lurigancho · Lima
                 </p>
-                <p className="mt-1 font-display text-lg font-semibold text-[#640101]">
+                <p className="mt-1 font-display text-lg font-semibold text-white">
                   {INSTITUTION.closingMotto}
                 </p>
-              </figcaption>
-            </figure>
+              </div>
+            </div>
           </div>
 
           {/* 4-column institutional strip below hero split */}
@@ -188,7 +193,7 @@ export function PublicSite({
                 2027–2028
               </p>
               <p className="mt-1 text-[18px] font-medium text-[#100f0f]">
-                Ciclos académicos vigentes
+                Inicio: {INSTITUTION.startDate}
               </p>
             </div>
           </div>
@@ -326,7 +331,7 @@ export function PublicSite({
                       Colegio-Academia (1.º a 5.º de Secundaria)
                     </h3>
                     <p className="mt-1.5 text-justify text-[18px] font-bold leading-relaxed text-stone-600">
-                      Doble formación académica con hábitos de estudio, preparación progresiva y convalidación oficial respaldada por convenios MINEDU. 
+                      Doble formación académica con hábitos de estudio, preparación progresiva y convalidación oficial respaldada por convenios MINEDU (entidad, alcance y vigencia por confirmar antes de publicar).
                     </p>
                     <button
                       type="button"
@@ -375,8 +380,8 @@ export function PublicSite({
               <div className="lg:col-span-6">
                 <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
                   <img
-                    src={COLEGIO_SECTION_IMAGE.src}
-                    alt={COLEGIO_SECTION_IMAGE.alt}
+                    src={colegioProgram.image}
+                    alt={colegioProgram.imageAlt}
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover"
                   />
@@ -714,12 +719,27 @@ export function PublicSite({
                 <h2 className="mt-2 font-display text-2xl font-bold text-stone-900 sm:text-3xl">
                   Encuéntranos en San Juan de Lurigancho
                 </h2>
-                <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-stone-600">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#640101]" />
-                  <span>
-                    San Juan de Lurigancho, Lima. Dirección exacta y horario de atención de informes pendientes de confirmación oficial.
-                  </span>
-                </p>
+                <div className="mt-4 space-y-2.5 text-sm leading-relaxed text-stone-700">
+                  <p className="flex items-start gap-2.5">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#640101]" />
+                    <span>{INSTITUTION.address}</span>
+                  </p>
+                  <p className="flex items-center gap-2.5">
+                    <Phone className="h-4 w-4 shrink-0 text-[#640101]" />
+                    <a
+                      href={INSTITUTION.phoneHref}
+                      className="font-mono font-semibold text-stone-900 underline-offset-4 hover:text-[#640101] hover:underline tabular-nums"
+                    >
+                      {INSTITUTION.phoneDisplay}
+                    </a>
+                  </p>
+                  <p className="flex items-center gap-2.5">
+                    <Calendar className="h-4 w-4 shrink-0 text-[#640101]" />
+                    <span>
+                      Inicio de clases: <strong className="font-semibold text-stone-900">{INSTITUTION.startDate}</strong>
+                    </span>
+                  </p>
+                </div>
               </div>
 
               <div className="grid gap-6 sm:grid-cols-3 md:col-span-7">
@@ -730,18 +750,34 @@ export function PublicSite({
                   <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
                     Canal principal de asesoría, brochure, tarifas y becas.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openWhatsApp(
-                        'Ciclos Académicos 2027–2028',
-                        'Consulta desde la sección Contacto'
-                      )
-                    }
-                    className="mt-3 cursor-pointer text-xs font-semibold text-[#15803d] underline-offset-4 hover:underline"
-                  >
-                    Redactar mensaje
-                  </button>
+                  <p className="mt-1.5 font-mono text-xs font-semibold text-stone-900 tabular-nums">
+                    {INSTITUTION.phoneDisplay}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Hola, Academia Preuniversitaria SMUNI. Deseo información sobre los Ciclos Académicos 2027–2028 (inicio ${INSTITUTION.startDate}) en la sede San Juan de Lurigancho.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cursor-pointer text-xs font-semibold text-[#15803d] underline-offset-4 hover:underline"
+                    >
+                      Abrir WhatsApp
+                    </a>
+                    <span aria-hidden="true" className="text-stone-300">·</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openWhatsApp(
+                          'Ciclos Académicos 2027–2028',
+                          'Consulta desde la sección Contacto'
+                        )
+                      }
+                      className="cursor-pointer text-xs font-medium text-stone-600 underline-offset-4 hover:text-[#640101] hover:underline"
+                    >
+                      Personalizar
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-stone-900">
@@ -774,7 +810,14 @@ export function PublicSite({
                 {INSTITUTION.name}
               </p>
               <p className="mt-1 text-sm text-stone-600">
-                «{INSTITUTION.closingMotto}» · {INSTITUTION.location}
+                «{INSTITUTION.closingMotto}» · {INSTITUTION.address} · Tel.{' '}
+                <a
+                  href={INSTITUTION.phoneHref}
+                  className="font-mono font-medium text-stone-800 hover:text-[#640101] tabular-nums"
+                >
+                  {INSTITUTION.phoneDisplay}
+                </a>{' '}
+                · Inicio: {INSTITUTION.startDate}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-5 text-sm text-stone-600">
@@ -814,21 +857,19 @@ export function PublicSite({
         </div>
       </footer>
 
-      {/* Floating WhatsApp Button (compact, mobile-first, respects sticky height budget) */}
-      <button
-        type="button"
-        onClick={() =>
-          openWhatsApp(
-            'Ciclos Académicos 2027–2028',
-            'Asesoría inmediata por WhatsApp'
-          )
-        }
+      {/* Floating WhatsApp Button (direct link to official WhatsApp Business 51902372722) */}
+      <a
+        href={buildWhatsAppUrl(
+          `Hola, Academia Preuniversitaria SMUNI. Deseo información sobre los Ciclos Académicos 2027–2028 (inicio ${INSTITUTION.startDate}).`
+        )}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Abrir asesoría por WhatsApp"
         className="fixed bottom-4 right-4 z-40 inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#15803d] px-4 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02] hover:bg-[#166534] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803d] sm:bottom-6 sm:right-6"
       >
         <MessageCircle className="h-5 w-5 shrink-0" />
         <span className="hidden sm:inline">WhatsApp</span>
-      </button>
+      </a>
 
       <ProgramDetailDrawer
         program={selectedProgram}
