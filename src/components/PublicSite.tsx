@@ -20,6 +20,7 @@ import {
 } from '../data/smuniData';
 import type { PreEnrollmentRecord, ProgramFamily } from '../types/smuni';
 import { downloadSampleSimulacro } from '../utils/downloads';
+import { IngresantesSection } from './IngresantesSection';
 import { PreEnrollmentSection } from './PreEnrollmentSection';
 import { ProgramDetailDrawer } from './ProgramDetailDrawer';
 import { PublicHeader } from './PublicHeader';
@@ -727,6 +728,9 @@ export function PublicSite({
           onOpenWhatsApp={openWhatsApp}
           recentSubmissions={preEnrollments}
         />
+
+        {/* Nuestros Ingresantes — Récord SMUNI */}
+        <IngresantesSection />
 
         {/* Contacto & Ubicación */}
         <section

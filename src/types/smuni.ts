@@ -170,3 +170,12 @@ export interface AdvisorySession {
   audience: string;
   status: string;
 }
+
+export interface IngresanteRecord {
+  id: string;
+  fullName: string;
+  career: string;
+  university: 'UNMSM' | 'UNI' | 'UNFV';
+  achievement?: string;
+  photo: string;
+}
